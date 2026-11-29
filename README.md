@@ -9,18 +9,24 @@
 
 ## 👥 Équipe & Rôles
 
-* **Membre 1 (Identité & Design) :** *(Allan)* — Charte graphique, logo, thème en blocs Twenty Twenty-Five, pages d'accueil et responsive (390px).
-* **Membre 2 (Cadrage & Catalogue) :** *(Dibé)* — Note de cadrage `NOTE.md`, 12 fiches produits, variations, promotions, TVA, livraison.
-* **Membre 3 (DevOps, Docker & API) :** **Emmanuelle** — Docker Compose, scripts d'automatisation, collection Postman API, sécurité.
+* **Membre 1 (Identité & Design) :** **Allan** — Charte graphique (`CHARTE_allan.pdf`), logo vectoriel, thème en blocs Twenty Twenty-Five, pages d'accueil et responsive (390px).
+* **Membre 2 (Cadrage & Catalogue) :** **Dibé** — Note de cadrage `NOTE.md`, catalogue des 12 produits (`catalogue/produits-savonnerie.csv`), gestion des variations, promotions, TVA, livraison, exports SQL et médias.
+* **Membre 3 (DevOps, Docker & API) :** **Emmanuelle** — Infrastructure Docker Compose, scripts d'automatisation (`sauvegarde.sh` et `restauration.sh`), collection Postman API Store/Admin, sécurité.
 
 ---
 
 ## 🏢 Présentation du Client & de la Boutique
 
-* **Commerce choisi :** *Savonnerie*
-* **Nom de la marque :** *Kabakourou*
-* **Slogan & Promesse :** *(Exemple : Cafés de spécialité torréfiés localement et issus du commerce équitable)*
-* **Cible :** Particuliers et amateurs de produits artisanaux à la recherche de qualité et de traçabilité.
+* **Commerce choisi :** Savonnerie artisanale à Marseille (client fictif issu de la liste officielle)
+* **Nom de la marque :** **Kabakourou**
+* **Slogan :** *« Fait à Marseille, face à la mer. »*
+* **Positionnement :** Des savons de Marseille et des soins solides de haute qualité, fabriqués à la main et vendus avec simplicité. Une marque lumineuse, jeune et moderne, inspirée par la mer, le soleil et la pureté du savon.
+* **Charte graphique :**
+  * **Bleu mer (`#1F5A7A`) :** Couleur principale (titres, boutons, pied de page).
+  * **Blanc cassé (`#FAF8F4`) :** Fond des pages et clarté visuelle.
+  * **Sable (`#E3C9A0`) :** Couleur d'accent (badges promotions, encadrés de réassurance).
+  * **Typographies :** *Outfit* (titres) & *Inter* (texte courant et prix).
+  * **Ton éditorial :** Tutoiement direct, chaleureux et phrases courtes (*« Découvre nos savons »*, *« Ajoute au panier »*).
 
 ---
 
