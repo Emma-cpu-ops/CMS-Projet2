@@ -50,6 +50,8 @@ $COMPOSE run --rm cli wp search-replace "http://localhost:8888" "http://localhos
 
 echo "🔌 [5/5] Activation des extensions et vidage du cache..."
 $COMPOSE run --rm cli wp plugin install woocommerce --activate --allow-root || true
+# Désactive le mode 'Coming soon' de WooCommerce pour afficher immédiatement la boutique publique
+$COMPOSE run --rm cli wp option update woocommerce_coming_soon 'no' --allow-root || true
 $COMPOSE run --rm cli wp cache flush --allow-root || true
 
 echo ""
