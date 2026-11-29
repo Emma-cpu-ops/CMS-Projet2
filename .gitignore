@@ -13,3 +13,6 @@ wp-config.php
 .DS_Store
 Thumbs.db
 *.pdf
+.postman/
+api/.postman/
+api/postman/
