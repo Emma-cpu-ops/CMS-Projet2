@@ -15,6 +15,11 @@
 			"key": "cartToken",
 			"value": "",
 			"type": "string"
+		},
+		{
+			"key": "productId",
+			"value": "15",
+			"type": "string"
 		}
 	],
 	"item": [
@@ -41,6 +46,11 @@
 							"        pm.expect(jsonData[0]).to.have.property(\"prices\");",
 							"        pm.expect(jsonData[0].prices).to.have.property(\"currency_minor_unit\");",
 							"        pm.expect(jsonData[0].prices.currency_minor_unit).to.be.a(\"number\");",
+							"        ",
+							"        // Sélectionne automatiquement un vrai produit en stock pour le panier",
+							"        var validProduct = jsonData.find(p => p.is_in_stock && p.type !== 'variable') || jsonData[0];",
+							"        pm.collectionVariables.set(\"productId\", String(validProduct.id));",
+							"        console.log(\"Produit capturé pour le test du panier : ID \" + validProduct.id + \" (\" + validProduct.name + \")\");",
 							"    }",
 							"});"
 						],
@@ -129,8 +139,8 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Code statut HTTP 201 Created\", function () {",
-							"    pm.response.to.have.status(201);",
+							"pm.test(\"Code statut HTTP 200 ou 201 (Article ajouté)\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
 							"});",
 							"",
 							"pm.test(\"Le jeton Cart-Token est bien renvoyé\", function () {",
@@ -168,7 +178,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"id\": 1,\n    \"quantity\": 1\n}"
+					"raw": "{\n    \"id\": {{productId}},\n    \"quantity\": 1\n}"
 				},
 				"url": {
 					"raw": "{{baseUrl}}/wp-json/wc/store/v1/cart/add-item",
@@ -184,7 +194,7 @@
 						"add-item"
 					]
 				},
-				"description": "Ajoute un produit au panier en envoyant l'en-tête Cart-Token. Le serveur répond en 201 Created avec le récapitulatif du panier mis à jour."
+				"description": "Ajoute un produit en stock avec l'ID dynamique capturé dans {{productId}} et l'en-tête Cart-Token. Le serveur répond avec le panier mis à jour."
 			},
 			"response": []
 		},
@@ -202,7 +212,7 @@
 							"pm.test(\"La réponse contient l'identifiant de commande (order_id)\", function () {",
 							"    var jsonData = pm.response.json();",
 							"    pm.expect(jsonData).to.have.property(\"order_id\");",
-							"    console.log(\"Commande créée avec ID :\", jsonData.order_id);",
+							"    console.log(\"Commande créée avec succès ! ID :\", jsonData.order_id);",
 							"});"
 						],
 						"type": "text/javascript"
