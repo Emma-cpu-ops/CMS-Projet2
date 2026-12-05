@@ -9,7 +9,7 @@
 
 ## 👥 Équipe & Rôles
 
-* **Membre 1 (Identité & Design) :** **Allan** — Charte graphique (`CHARTE_allan.pdf`), logo vectoriel, thème en blocs Twenty Twenty-Five, pages d'accueil et responsive (390px).
+* **Membre 1 (Identité & Design) :** **Allan** — Charte graphique ([`charte/CHARTE.md`](charte/CHARTE.md)), logo vectoriel, thème en blocs Twenty Twenty-Five, pages d'accueil et responsive (390px).
 * **Membre 2 (Cadrage & Catalogue) :** **Dibé** — Note de cadrage `NOTE.md`, catalogue des 12 produits (`catalogue/produits-savonnerie.csv`), gestion des variations, promotions, TVA, livraison, exports SQL et médias.
 * **Membre 3 (DevOps, Docker & API) :** **Emmanuelle** — Infrastructure Docker Compose, scripts d'automatisation (`sauvegarde.sh` et `restauration.sh`), collection Postman API Store/Admin, sécurité.
 
@@ -17,16 +17,33 @@
 
 ## 🏢 Présentation du Client & de la Boutique
 
+![Logo Kabakourou](charte/logo-kabakourou.png)
+
 * **Commerce choisi :** Savonnerie artisanale à Marseille (client fictif issu de la liste officielle)
 * **Nom de la marque :** **Kabakourou**
 * **Slogan :** *« Fait à Marseille, face à la mer. »*
 * **Positionnement :** Des savons de Marseille et des soins solides de haute qualité, fabriqués à la main et vendus avec simplicité. Une marque lumineuse, jeune et moderne, inspirée par la mer, le soleil et la pureté du savon.
-* **Charte graphique :**
+* **Charte graphique** (détail complet dans [`charte/CHARTE.md`](charte/CHARTE.md)) **:**
   * **Bleu mer (`#1F5A7A`) :** Couleur principale (titres, boutons, pied de page).
   * **Blanc cassé (`#FAF8F4`) :** Fond des pages et clarté visuelle.
   * **Sable (`#E3C9A0`) :** Couleur d'accent (badges promotions, encadrés de réassurance).
   * **Typographies :** *Outfit* (titres) & *Inter* (texte courant et prix).
   * **Ton éditorial :** Tutoiement direct, chaleureux et phrases courtes (*« Découvre nos savons »*, *« Ajoute au panier »*).
+
+### Thème et application de la charte
+
+Thème Twenty Twenty-Five modifié dans l'éditeur de site, exporté dans [`theme/`](theme/). La palette et les polices sont réglées dans **Apparence > Éditeur > Styles**, donc appliquées partout et jamais bloc par bloc. Le logo et les mêmes couleurs sont repris dans les e-mails WooCommerce (WooCommerce > Réglages > E-mails).
+
+### Page d'accueil
+
+Composée de blocs : bannière avec appel à l'action, sélection « Nos savons », produits par catégorie, et bloc de réassurance en 3 colonnes sur fond Sable (livraison offerte dès 40 €, retours sous 7 jours, paiement CB/PayPal sécurisé).
+
+### Retouches des modèles (et pourquoi)
+
+* **Fiche produit :** un encadré Sable sous le bouton « Ajouter au panier » rappelle la livraison offerte et le paiement sécurisé. *Pourquoi :* la réassurance au moment de la décision d'achat rassure le client et réduit l'abandon de panier.
+* **Page boutique :** un paragraphe d'introduction sous la description de catégorie présente la savonnerie et ses fabrications. *Pourquoi :* le visiteur reconnaît l'univers de la marque dès qu'il arrive dans le catalogue. La grille de produits reste en 3 colonnes pour garder des images grandes et lisibles.
+
+![Page boutique](charte/captures/capture%20shop%20section.png)
 
 ---
 
@@ -64,11 +81,11 @@ bash scripts/restauration.sh
 
 | # | Vue | Aperçu |
 | :-: | :--- | :--- |
-| **1** | **Page d'accueil (Desktop)**<br>*(Bannière, sélection produits, réassurance)* | ![Accueil](charte/captures/01-accueil.png) |
-| **2** | **Fiche produit détaillée**<br>*(Variations d'attributs, stock et prix TTC)* | ![Produit](charte/captures/02-produit.png) |
-| **3** | **Panier d'achat**<br>*(Calcul TVA, frais de port, code promo)* | ![Panier](charte/captures/03-panier.png) |
-| **4** | **Tunnel de commande / Checkout**<br>*(Paiement test, case de consentement)* | ![Commande](charte/captures/04-commande.png) |
-| **5** | **Vue mobile responsive**<br>*(Testé et vérifié à 390 px de large)* | ![Mobile](charte/captures/05-mobile-390px.png) |
+| **1** | **Page d'accueil (Desktop)**<br>*(Bannière, sélection produits, réassurance)* | ![Accueil](charte/captures/capture%20acceuil.png) |
+| **2** | **Fiche produit détaillée**<br>*(Variations d'attributs, stock et prix TTC)* | ![Produit](charte/captures/capture%20fiche%20produit.png) |
+| **3** | **Panier d'achat**<br>*(Calcul TVA, frais de port, code promo)* | ![Panier](charte/captures/capture%20panier.png) |
+| **4** | **Tunnel de commande / Checkout**<br>*(Paiement test, case de consentement)* | ![Commande](charte/captures/capture%20checkout.png) |
+| **5** | **Vue mobile responsive**<br>*(Testé et vérifié à 390 px de large)* | ![Mobile](charte/captures/Capture%20mobile1.png) |
 | **6** | **Boutique restaurée sous Docker**<br>*(Tournant sur http://localhost:8080)* | ![Docker](charte/captures/06-docker-restauration.png) |
 
 ---
@@ -83,7 +100,7 @@ Conformément aux consignes, aucune photo ne provient d'une marque commerciale. 
 
 ## 🔌 Documentation de l'API WooCommerce (Partie 5)
 
-La collection Postman complète et exécutable se trouve dans [`api/boutique.postman_collection.json`](file:///Users/emmanuelle/CMS-Projet2/api/boutique.postman_collection.json). Elle utilise la variable `{{baseUrl}}` (`http://localhost:8080`).
+La collection Postman complète et exécutable se trouve dans [`api/boutique.postman_collection.json`](api/boutique.postman_collection.json). Elle utilise la variable `{{baseUrl}}` (`http://localhost:8080`).
 
 ### Analyse des 5 requêtes et de leurs en-têtes (Headers) :
 
