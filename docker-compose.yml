@@ -50,6 +50,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./sauvegardes:/sauvegardes
+      - ./theme:/theme:ro
     networks:
       - boutique_network
 

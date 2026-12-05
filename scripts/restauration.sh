@@ -26,14 +26,20 @@ if [ -z "$SQL_FILE" ]; then
 fi
 
 SQL_FILENAME=$(basename "$SQL_FILE")
+THEME_FILE="theme/twentytwentyfive.zip"
 
-echo "🚀 [1/5] Démarrage des conteneurs Docker..."
+if [ ! -f "$THEME_FILE" ]; then
+    echo "❌ Thème introuvable : $THEME_FILE."
+    exit 1
+fi
+
+echo "🚀 [1/6] Démarrage des conteneurs Docker..."
 $COMPOSE up -d
 
-echo "🔄 [2/5] Import de la base de données ($SQL_FILENAME)..."
+echo "🔄 [2/6] Import de la base de données ($SQL_FILENAME)..."
 $COMPOSE run --rm cli wp db import "/sauvegardes/$SQL_FILENAME" --allow-root
 
-echo "🖼️ [3/5] Restauration des médias et images produits..."
+echo "🖼️ [3/6] Restauration des médias et images produits..."
 MEDIA_FILE=$(ls -t sauvegardes/medias-*.tar.gz 2>/dev/null | head -n 1)
 if [ -n "$MEDIA_FILE" ]; then
     MEDIA_FILENAME=$(basename "$MEDIA_FILE")
@@ -42,13 +48,16 @@ if [ -n "$MEDIA_FILE" ]; then
     echo "✅ Médias restaurés avec succès !"
 fi
 
-echo "🌐 [4/5] Remplacement des URLs (search-replace) vers http://localhost:8080..."
+echo "🎨 [4/6] Installation du thème Kabakourou..."
+$COMPOSE run --rm cli wp theme install "/theme/$(basename "$THEME_FILE")" --activate --force --allow-root
+
+echo "🌐 [5/6] Remplacement des URLs (search-replace) vers http://localhost:8080..."
 # Remplacement de l'adresse de dev Local de Dibé (port 10034) et autres variantes
 $COMPOSE run --rm cli wp search-replace "http://localhost:10034" "http://localhost:8080" --all-tables --allow-root || true
 $COMPOSE run --rm cli wp search-replace "http://boutique.local" "http://localhost:8080" --all-tables --allow-root || true
 $COMPOSE run --rm cli wp search-replace "http://localhost:8888" "http://localhost:8080" --all-tables --allow-root || true
 
-echo "🔌 [5/5] Activation des extensions et vidage du cache..."
+echo "🔌 [6/6] Activation des extensions et vidage du cache..."
 $COMPOSE run --rm cli wp plugin install woocommerce --activate --allow-root || true
 # Désactive le mode 'Coming soon' de WooCommerce pour afficher immédiatement la boutique publique
 $COMPOSE run --rm cli wp option update woocommerce_coming_soon 'no' --allow-root || true
