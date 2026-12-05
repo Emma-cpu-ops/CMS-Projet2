@@ -194,7 +194,7 @@
 						"add-item"
 					]
 				},
-				"description": "Ajoute un produit au panier en envoyant l'en-tête Cart-Token et l'ID dynamique d'un vrai savon Kabakourou (ex: ID 15). Le serveur répond avec le panier mis à jour."
+				"description": "Ajoute un produit en stock avec l'ID dynamique capturé dans {{productId}} et l'en-tête Cart-Token. Le serveur répond avec le panier mis à jour."
 			},
 			"response": []
 		},
