@@ -1,22 +1,16 @@
-# Note de cadrage : boutique en ligne d'une savonnerie marseillaise (KABAKOUROU)
+# Note de cadrage : boutique Kabakourou
 
-## 1. Ce qu'un CMS fait à notre place
+## 1. Ce que le CMS fait à notre place
 
-WordPress fournit le socle d'administration et WooCommerce y ajoute le métier du commerce. Cette liste compare ce qui est fourni et configuré à ce qu'une architecture sur mesure (back-end Strapi et application Flutter) obligerait à concevoir.
+WordPress fournit l'administration, les utilisateurs, les rôles, la médiathèque et l'éditeur de pages. WooCommerce ajoute les produits simples et variables, le panier, les commandes, les stocks, les taxes, la livraison et les e-mails de commande. Les extensions peuvent ajouter des moyens de paiement sans que nous ayons à programmer nous-mêmes tout le parcours d'achat.
 
-- Administration, médias. WordPress et WooCommerce fournissent les comptes, les rôles, le back-office, la médiathèque et l'éditeur de blocs, prêts à l'emploi. Avec Strapi et Flutter, il faut coder l'authentification, les droits d'accès, l'interface d'administration et la gestion des médias.
-- Catalogue. WooCommerce gère les produits simples et variables, les catégories, les attributs et le stock automatique. Avec Strapi et Flutter, il faut concevoir le modèle de données, les formulaires et les règles de stock.
-- TVA et livraison. Les taux, les zones, les modes de livraison et le seuil de gratuité se règlent dans des écrans. Avec Strapi et Flutter, les calculs et les règles sont à coder, puis à tester.
-- Paiement. Le virement et Stripe (mode test) s'ajoutent par extension. Avec Strapi et Flutter, il faut intégrer l'API du prestataire et la sécuriser.
-- Commandes, e-mails. WooCommerce fournit les statuts, les remboursements et les e-mails de confirmation. Avec Strapi et Flutter, il faut écrire la machine d'états, les modèles d'e-mails et leur envoi.
-- API et front. WooCommerce propose une Store API REST et les pages Panier et Paiement. Avec Strapi et Flutter, les routes sont à écrire et les écrans mobiles à développer.
+Deux limites :
 
-Deux limites.
+- Les produits, réglages et commandes sont principalement dans la base de données, pas dans Git. Pour déplacer la boutique, il faut exporter la base et les médias, puis les restaurer avec les bonnes adresses.
+- Le résultat dépend des extensions et de leur configuration. Une mise à jour peut changer un comportement; les extensions doivent donc être installées, réglées et testées sur chaque environnement.
 
-- Un état stocké en base, difficile à versionner. Produits, réglages, pages et commandes sont dans la base de données, pas dans des fichiers : Git ne les suit pas. Partager la boutique impose un export (`wp db export`), l'archivage des médias et une restauration avec remplacement d'adresse (`wp search-replace`).
-- Des choix imposés et des dépendances externes. La page de paiement par blocs n'affiche par défaut qu'une phrase d'acceptation des conditions ; la case à cocher exige une option dédiée. WooCommerce et Stripe, hors dépôt, sont à réinstaller et reconnecter sur chaque machine, et une mise à jour peut modifier un comportement.
+## 2. Modèle de données
 
-2. Le modèle de données d'un commerce
 
 Le schéma présente les objets d'une boutique, leurs relations et, dans chaque cadre, la table WordPress qui les stocke. Produits, variations et codes promo sont des contenus WordPress (`wp_posts`), les catégories des taxonomies et les commandes des tables dédiées de WooCommerce (stockage HPOS). Le panier n'est qu'une session temporaire : la commande conserve les prix et les taux appliqués au moment de l'achat.
 
@@ -67,9 +61,7 @@ erDiagram
     commande }o--o| promo : "utilise"
 ```
 
-
-
-# 3. Le cycle de vie d'une commande
+## 3. Cycle d'une commande et stock
 
 Chaque commande traverse des statuts déclenchés par le client, le marchand ou le prestataire de paiement. Les effets sur le stock ont été relevés sur la boutique de test (virement et carte Stripe en mode test).
 
@@ -81,12 +73,10 @@ Chaque commande traverse des statuts déclenchés par le client, le marchand ou 
 - Refunded. Déclenché par le marchand (bouton Refund) ; Stripe rembourse la carte. Le stock est rétabli si la remise en stock est cochée : 49 → 50. Un remboursement partiel laisse la commande en Processing ; Refunded apparaît quand la totalité est remboursée.
 - Failed. Déclenché par Stripe, si la carte est refusée. Aucun retrait définitif du stock ; le client peut relancer le paiement.
 
-## 4. Notre arbitrage : WooCommerce ou sur-mesure
+## 4. Notre choix : WooCommerce plutôt qu'un site sur mesure
 
-Décision : WooCommerce. Trois arguments vérifiables :
+- **Délai :** le catalogue comprend 12 produits principaux, 9 variations et 3 catégories. Le fichier CSV permet de préparer ces données ensemble, sans créer un formulaire d'administration sur mesure.
+- **Coût :** WordPress, WooCommerce et le thème sont gratuits. Cela représente 0 € de licence pour ces composants; l'hébergement et les éventuels frais de paiement ne sont pas inclus.
+- **Vérification :** la collection Postman couvre 5 requêtes de la Store API et de l'API de commandes, avec 12 assertions réussies lors du dernier test. Un développement sur mesure aurait aussi demandé de créer puis de tester ces routes.
 
-- Délai. Sept parties sont à livrer en quatre semaines. Le catalogue (12 produits, 3 catégories, un produit variable de 9 variations) s'importe en une opération depuis un fichier CSV de 21 lignes, et une commande complète (carte, code promo, livraison, e-mail) fonctionne sans développement.
-- Coût. 0 € de licence : WordPress, WooCommerce, le thème Twenty Twenty-Five et Mailpit sont gratuits ; Stripe n'a pas d'abonnement et ne facture que les transactions réelles. Le vrai coût est le temps de configuration.
-- Maintenance et dépendances. Trois composants à tenir à jour (WordPress, WooCommerce, Stripe) ; une base non versionnable, compensée par des scripts de sauvegarde et de restauration testés dans Docker ; une sécurité qui repose sur la configuration (comptes, double authentification, HTTPS). Un sur-mesure serait versionnable, mais ferait porter à l'équipe seule la TVA, le RGPD et la sécurité du paiement.
-
-Pour une petite savonnerie aux besoins standards (catalogue, panier, livraison en France, carte et virement), WooCommerce est le choix le plus rapide, le moins coûteux et le plus sûr. Un développement sur mesure ne se justifierait que pour un besoin atypique, comme la personnalisation de produits ou l'intégration à un logiciel de gestion existant.
+Pour une petite boutique avec un catalogue, un panier et des commandes, WooCommerce répond aux besoins sans développer une application complète. Il faut cependant terminer la configuration des taxes et de Stripe, puis refaire les tests avant de considérer le parcours d'achat comme complet.

@@ -99,7 +99,7 @@
 							"    pm.response.to.have.header(\"Cart-Token\");",
 							"    var token = pm.response.headers.get(\"Cart-Token\");",
 							"    pm.collectionVariables.set(\"cartToken\", token);",
-							"    console.log(\"Jeton de session panier capturé :\", token);",
+							"    console.log(\"Jeton de session panier capturé.\");",
 							"});"
 						],
 						"type": "text/javascript"
