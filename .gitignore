@@ -2,6 +2,7 @@
 .env
 *.key
 *.pem
+stripe-settings-backup.json
 
 # Ne JAMAIS committer le cœur WordPress ni les dossiers de Local
 wp-admin/

@@ -8,9 +8,9 @@ set -e
 
 # Détection de la commande compose disponible
 if docker compose version &>/dev/null; then
-    COMPOSE="docker compose"
+    COMPOSE="docker compose -p cms-projet2"
 else
-    COMPOSE="docker-compose"
+    COMPOSE="docker-compose -p cms-projet2"
 fi
 
 # Recherche du fichier SQL le plus récent dans sauvegardes/
@@ -58,9 +58,24 @@ $COMPOSE run --rm cli wp search-replace "http://boutique.local" "http://localhos
 $COMPOSE run --rm cli wp search-replace "http://localhost:8888" "http://localhost:8080" --all-tables --allow-root || true
 
 echo "🔌 [6/6] Activation des extensions et vidage du cache..."
-$COMPOSE run --rm cli wp plugin install woocommerce --activate --allow-root || true
+if ! $COMPOSE exec -T wordpress sh -c 'test -f /var/www/html/wp-content/plugins/woocommerce/woocommerce.php'; then
+    $COMPOSE run --rm cli wp plugin install woocommerce --version=11.3.1 --activate --allow-root
+fi
+if ! $COMPOSE exec -T wordpress sh -c 'test -f /var/www/html/wp-content/plugins/woocommerce-gateway-stripe/woocommerce-gateway-stripe.php'; then
+    $COMPOSE run --rm cli wp plugin install woocommerce-gateway-stripe --version=11.2.0 --activate --allow-root
+fi
+if ! $COMPOSE exec -T wordpress sh -c 'test -f /var/www/html/wp-content/plugins/updraftplus/updraftplus.php'; then
+    $COMPOSE run --rm cli wp plugin install updraftplus --version=1.26.16 --activate --allow-root
+fi
 # Désactive le mode 'Coming soon' de WooCommerce pour afficher immédiatement la boutique publique
 $COMPOSE run --rm cli wp option update woocommerce_coming_soon 'no' --allow-root || true
+$COMPOSE run --rm cli wp post update 121 --post_content='<!-- wp:navigation-link {"label":"Mentions légales","url":"/mentions-legales/"} /-->
+
+<!-- wp:navigation-link {"label":"Shop","url":"/shop/"} /-->
+
+<!-- wp:navigation-link {"label":"Conditions générales de vente","url":"/conditions-generales-de-vente/"} /-->
+
+<!-- wp:navigation-link {"label":"Politique de confidentialité","url":"/privacy-policy/"} /-->' --allow-root
 $COMPOSE run --rm cli wp cache flush --allow-root || true
 
 echo ""
